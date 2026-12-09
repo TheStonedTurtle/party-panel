@@ -56,6 +56,7 @@ class PartyPanel extends PluginPanel
 	@Getter
 	private final HashMap<Long, PlayerPanel> playerPanelMap = new HashMap<>();
 	private final JPanel basePanel = new JPanel();
+	private final JLabel emptyPartyLabel = new JLabel("There are no members in your party");
 	private final JPanel passphrasePanel = new JPanel();
 	private final JLabel passphraseLabel = new JLabel();
 	@Getter
@@ -143,9 +144,9 @@ class PartyPanel extends PluginPanel
 			drawPlayerPanel(player);
 		}
 
-		if (getComponentCount() == 0)
+		if (playerPanelMap.isEmpty())
 		{
-			basePanel.add(new JLabel("There are no members in your party"));
+			basePanel.add(emptyPartyLabel);
 		}
 
 		basePanel.revalidate();
@@ -169,6 +170,8 @@ class PartyPanel extends PluginPanel
 		panel = new PlayerPanel(player, plugin.getConfig(), plugin.spriteManager, plugin.itemManager);
 		playerPanelMap.put(player.getMember().getMemberId(), panel);
 		panel.updatePlayerData(player, hasBreakingBannerChange);
+		panel.getBanner().setReorderMenu(new MemberReorderMenu(basePanel, panel));
+		basePanel.remove(emptyPartyLabel);
 		basePanel.add(panel);
 		basePanel.revalidate();
 		basePanel.repaint();

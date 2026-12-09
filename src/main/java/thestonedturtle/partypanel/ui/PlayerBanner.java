@@ -38,12 +38,15 @@ import thestonedturtle.partypanel.data.PartyPlayer;
 
 import javax.swing.Box;
 import javax.swing.ImageIcon;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -122,6 +125,17 @@ public class PlayerBanner extends JPanel
 		updateSpellbookIcon(player.getSpellbook(), spriteManager);
 
 		recreatePanel();
+	}
+
+	public void setReorderMenu(JPopupMenu menu)
+	{
+		setComponentPopupMenu(menu);
+		// These children receive their own mouse events for tooltips.
+		spellbookIcon.setComponentPopupMenu(menu);
+		for (Component stat : statsPanel.getComponents())
+		{
+			((JComponent) stat).setComponentPopupMenu(menu);
+		}
 	}
 
 	// True = arrow up; False = arrow down
@@ -250,7 +264,7 @@ public class PlayerBanner extends JPanel
 	}
 
 	private JPanel createIconPanel(final SpriteManager spriteManager, final int spriteID, final String name,
-								   final String value)
+									final String value)
 	{
 		final JLabel iconLabel = new JLabel();
 		iconLabel.setPreferredSize(STAT_ICON_SIZE);

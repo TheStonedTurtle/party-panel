@@ -50,7 +50,6 @@ import thestonedturtle.partypanel.ui.prayer.PrayerSlot;
 import thestonedturtle.partypanel.ui.skills.PlayerSkillsPanel;
 
 import javax.swing.ImageIcon;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.border.CompoundBorder;
@@ -101,7 +100,7 @@ public class PlayerPanel extends JPanel
 	private final Map<Integer, Boolean> tabMap = new HashMap<>();
 
 	public PlayerPanel(final PartyPlayer selectedPlayer, final PartyPanelConfig config,
-					   final SpriteManager spriteManager, final ItemManager itemManager)
+						final SpriteManager spriteManager, final ItemManager itemManager)
 	{
 		this.player = selectedPlayer;
 		this.config = config;
@@ -117,7 +116,6 @@ public class PlayerPanel extends JPanel
 		// Non-optimal way to attach a mouse listener to
 		// the entire panel, but easy to implement
 		JPanel statsPanel = this.banner.getStatsPanel();
-		JLabel expandIcon = this.banner.getExpandIcon();
 		Component[] list = new Component[statsPanel.getComponentCount() + 1];
 		System.arraycopy(statsPanel.getComponents(), 0, list, 0, list.length - 1);
 		list[list.length - 1] = banner;
@@ -131,13 +129,10 @@ public class PlayerPanel extends JPanel
 					@Override
 					public void mousePressed(MouseEvent e)
 					{
-						if (e.getButton() == MouseEvent.BUTTON1)
+						if (SwingUtilities.isLeftMouseButton(e) && !e.isPopupTrigger())
 						{
-							ImageIcon retrieve = (ImageIcon) expandIcon.getIcon();
-							BufferedImage buffered = (BufferedImage) retrieve.getImage();
-
 							showInfo = !showInfo;
-							expandIcon.setIcon(new ImageIcon(ImageUtil.rotateImage(buffered, Math.PI)));
+							banner.setExpandIcon(showInfo);
 							updatePanel();
 						}
 					}
