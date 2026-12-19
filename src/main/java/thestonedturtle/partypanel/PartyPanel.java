@@ -135,6 +135,7 @@ class PartyPanel extends PluginPanel
 		// Sort by their RSN first; If it doesn't exist sort by their Discord name instead
 		final List<PartyPlayer> players = plugin.getPartyMembers().values()
 			.stream()
+			.filter(player -> player.getMember() != null && !plugin.isLocalPlayer(player.getMember().getMemberId()))
 			.sorted(Comparator.comparing(o -> Strings.isNullOrEmpty(o.getUsername()) ? o.getMember().getDisplayName() : o.getUsername()))
 			.collect(Collectors.toList());
 
